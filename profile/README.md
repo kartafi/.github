@@ -17,3 +17,6 @@ Microservices-based financial document platform automating secure generation and
 | tally-service | Core double-entry accounting engine and journal manager for the corporate chart of accounts. | `Private` | Product Core | dotnet with c# |
 | vista-service | Financial intelligence engine and real-time visualization layer for tax-ready corporate statements. | `Private` | Compliance | SpringBoot and Java |
 | intake-service | Parses your raw monthly bank CSV uploads. | `Private` | Product Core | dotnet with C# |
+
+* compensation ( Houses employee profiles, direct deposit banking details, wage configurations, and historical payslip tracking. )
+* remit ( Manages the high-stakes calculations for Canadian tax brackets, CPP/EI deductions, and packages your T4 summaries for secure electronic delivery to the CRA. )
