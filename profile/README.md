@@ -13,4 +13,6 @@ Microservices-based financial document platform automating secure generation and
 | billing-service | Unified financial engine processing automated client invoicing and employee paystub payroll. | `Private` | FinTech Team | Angular, SpringBoot & Kotlin |
 | resume-service | Human resources data management, resume parsing engines, and candidate portfolio logic. | `Private` | Product Core | React, dotnet & C# |
 | notification-service | Asynchronous alert pipeline managing automated emails, SMS, and webhook dispatches. | `Private` | Infrastructure | dotnet & C# |
-| audit-service | Immutable, tamper-proof security logging for regulatory compliance (SOC2/GDPR) across data touchpoints. | `Private` | Compliance | Ktor with kotlin |
+| audit-service | Immutable, tamper-proof security logging for regulatory compliance (SOC2/GDPR) across data touchpoints. | `Private` | Compliance | Ktor with kotlin | 
+| tally-service | Core double-entry accounting engine and journal manager for the corporate chart of accounts. | `Private` | Product Core | dotnet with c# |
+| vista-service | Financial intelligence engine and real-time visualization layer for tax-ready corporate statements. | `Private` | Compliance | SpringBoot and Java |
