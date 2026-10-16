@@ -16,3 +16,4 @@ Microservices-based financial document platform automating secure generation and
 | audit-service | Immutable, tamper-proof security logging for regulatory compliance (SOC2/GDPR) across data touchpoints. | `Private` | Compliance | Ktor with kotlin | 
 | tally-service | Core double-entry accounting engine and journal manager for the corporate chart of accounts. | `Private` | Product Core | dotnet with c# |
 | vista-service | Financial intelligence engine and real-time visualization layer for tax-ready corporate statements. | `Private` | Compliance | SpringBoot and Java |
+| intake-service | Parses your raw monthly bank CSV uploads. | `Private` | Product Core | dotnet with C# |
