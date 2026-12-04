@@ -43,3 +43,27 @@ A real-time, calendar-first Agile project management platform structured as **ve
 | `bridge-sync` | `external-sync-service` | **External Calendar & Git Integrations:** Two-way sync with Google Calendar, Outlook (`.ics` feeds), and Git commits/PRs to auto-update ticket statuses alongside meetings, paired with the integrations UI. | Private | Integrations Squad | Ktor (Kotlin), PostgreSQL, TypeScript (Micro-Frontend UI) |
 | `live-grid` | `realtime-gateway` | **WebSocket Gateway & Micro-Frontend Shell:** Coroutine WebSocket server pushing live state diffs to active clients, paired with the host app shell that stitches all vertical-slice UIs together. | Private | Platform & Core UI Squad | Ktor (Kotlin), Redis Pub/Sub, TypeScript (Module Federation / Shell) |
 | `proto-bus` | `event-contracts` | **Shared Event & UI Contracts:** Single source of truth for Protobuf event schemas (auto-generating Kotlin, C#, and TypeScript models) and shared UI design tokens across all repositories. | Private | All Engineering Squads | Protocol Buffers (`.proto`), TypeScript |
+
+
+# Forge — Custom Project Scaffolder
+
+**Forge** is an internal project scaffolding platform (similar to `start.spring.io`) designed to generate production-ready microservices using custom organization boilerplates. It supports multi-stack code generation across **Spring Boot (Java/Kotlin)**, **Ktor (Kotlin)**, and **ASP.NET Core Web API (C#)**, alongside automated **GitHub repository provisioning** and custom repository settings configuration.
+
+Built on top of an existing **Consul Service Mesh** and **Identity Service**, Forge decouples template rendering from GitHub orchestration through an event-driven microservice architecture.
+
+---
+
+## Repository Architecture
+
+| Repository Name | Previous Name | Description | Visibility | Team Access | Tech |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `launchpad-ui` | `scaffold-portal-ui` | Web portal for configuring project specs, picking dependencies, and customizing GitHub repository settings. | Private | Frontend Team (`Write`), Platform Team (`Admin`) | React / Next.js, TypeScript, Tailwind CSS |
+| `blueprint-registry` | `scaffold-catalog-service` | Serves available tech stacks, dependency matrices, framework versions, and template metadata. | Private | Platform Team (`Admin`), Backend Team (`Write`) | Ktor (Kotlin), PostgreSQL, Redis |
+| `forge-conductor` | `scaffold-orchestrator` | Core orchestrator that validates requests, tracks generation job states, and emits broker events. | Private | Platform Team (`Admin`) | Spring Boot (Kotlin), Kafka / RabbitMQ |
+| `anvil-jvm` | `scaffold-worker-jvm` | Code generator worker for Spring Boot and Ktor boilerplates, configuring Gradle/Maven builds. | Private | JVM Platform Team (`Admin`), Backend Team (`Write`) | Java / Kotlin, Mustache / OpenRewrite |
+| `anvil-dotnet` | `scaffold-worker-dotnet` | Code generator worker for .NET Web API boilerplates, configuring `.csproj` and NuGet packages. | Private | .NET Platform Team (`Admin`), Backend Team (`Write`) | C# (.NET 8+), `dotnet new` Templating Engine |
+| `octo-provisioner` | `scaffold-github-service` | Consumes generation events, creates GitHub repos, pushes atomic initial commits, and sets branch rules. | Private | Platform Team (`Admin`), DevOps Team (`Write`) | C# (.NET) or Spring Boot (Kotlin), Octokit |
+| `blueprints-jvm` | `scaffold-templates-jvm` | Versioned repository housing raw custom starter boilerplates for Spring Boot and Ktor. | Internal | All Engineering (`Read`), Architects (`Maintain`) | Spring Boot, Ktor, Gradle / Maven |
+| `blueprints-dotnet` | `scaffold-templates-dotnet` | Versioned repository housing raw custom starter boilerplates for .NET Web APIs. | Internal | All Engineering (`Read`), Architects (`Maintain`) | C# (.NET), `.template.config` |
+| `blueprints-frontend` | `scaffold-templates-frontend` | Versioned repository housing raw custom starter boilerplates for React + TypeScript (Vite) apps. | Internal | All Engineering (`Read`), Frontend Architects (`Maintain`) | React, TypeScript, Vite |
+
