@@ -27,6 +27,7 @@ Microservices-based financial document platform automating secure generation and
 | :--- | :--- | :--- | :--- | :--- |
 
 # Calendar-Based Real-Time Agile Board
+# Cadence
 
 A real-time, calendar-first Agile project management platform structured as **vertical-slice repositories**, where each bounded-context repository houses both its backend microservice and its corresponding micro-frontend UI.
 
