@@ -4,6 +4,8 @@
 
 Microservices-based financial document platform automating secure generation and lifecycle management for resumes, invoices, and paystubs.
 
+# StubBill
+
  Repository Name | Description | Visibility | Team Access | Tech |
 | :--- | :--- | :--- | :--- | :--- |
 | identity-service | Manages authentication, MFA, and Multi-Tenant Role-Based Access Control (RBAC). | `Private` | Platform Security | React, SpringBoot & Java |
